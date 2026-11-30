@@ -1,36 +1,65 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hue Salon — Luxury Hair & Beauty Experience Website (Houston, TX)
 
-## Getting Started
+A modern, responsive, editorial-style web application built for **Hue Salon** in Houston, Texas. Designed with a warm luxury aesthetic, smooth scroll and page transitions, centralized configuration, and conversion-focused appointment request flows.
 
-First, run the development server:
+---
 
-```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
-```
+## Tech Stack
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+- **Framework:** [Next.js 16](https://nextjs.org/) (App Router)
+- **Language:** [TypeScript](https://www.typescriptlang.org/) & React 19
+- **Styling:** [Tailwind CSS v4](https://tailwindcss.com/) (`@theme` design tokens)
+- **Animations:** [Framer Motion](https://www.framer.com/motion/) (with `reducedMotion="user"` accessibility support)
+- **Forms & Validation:** [React Hook Form](https://react-hook-form.com/) + [Zod](https://zod.dev/) + `@hookform/resolvers`
+- **Icons:** [Lucide React](https://lucide.dev/)
+- **Fonts:** Google Fonts (`Cormorant Garamond` serif headings + `Plus Jakarta Sans` sans-serif body)
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Brand Color Palette (`app/globals.css`)
 
-## Learn More
+All brand colors are configured as Tailwind CSS v4 theme variables inside `@theme`:
 
-To learn more about Next.js, take a look at the following resources:
+| Token | Hex | Usage |
+| :--- | :--- | :--- |
+| `--color-ivory` (`bg-ivory`, `text-ivory`) | `#F8F5F0` | Primary warm background & light hero body text |
+| `--color-champagne` (`bg-champagne`, `border-champagne`) | `#E8DCCB` | Subtle borders, dividers, secondary surfaces & hover states |
+| `--color-espresso` (`bg-espresso`, `text-espresso`) | `#211B19` | Primary typography, dark hero overlays, footer & primary dark buttons |
+| `--color-taupe` (`text-taupe`) | `#A89A8C` | Muted metadata, captions & secondary labels |
+| `--color-gold` (`bg-gold`, `text-gold`, `border-gold`) | `#C5A46D` | Luxury accents, primary CTAs, active indicators & icons |
+| `--color-gold-light` (`text-gold-light`) | `#DFC698` | Highlighted gold accents on dark backgrounds |
+| `--color-surface` (`bg-surface`, `text-surface`) | `#FFFFFF` | Cards, form containers & high-contrast hero headings |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```text
+hue-salon/
+├── app/
+│   ├── layout.tsx              # Root layout, Google Fonts, MotionConfig, JSON-LD HairSalon schema
+│   ├── globals.css             # Tailwind v4 @import & @theme design tokens
+│   ├── page.tsx                # Home Page (Hero, Welcome, Services Preview, Why Choose Us, Gallery, Offers)
+│   ├── about/
+│   │   └── page.tsx            # Brand Story, Mission & Vision, Editable Stylist Profiles
+│   ├── services/
+│   │   └── page.tsx            # Filterable Service Catalogue across 8 configurable categories
+│   ├── gallery/
+│   │   └── page.tsx            # Masonry Lookbook, Category Filtering & Keyboard Full-Screen Lightbox
+│   ├── book/
+│   │   └── page.tsx            # Appointment Request Page (supports ?service= query pre-fill)
+│   ├── contact/
+│   │   └── page.tsx            # Houston Location, Hours, Inquiry Form, FAQ Accordion & Policy Placeholders
+│   ├── sitemap.ts              # Dynamic XML sitemap generator
+│   └── robots.ts               # Search engine crawler rules
+├── components/
+│   ├── MotionPrimitives.tsx    # PageShell, ScrollReveal, ImageRevealMask, ParallaxHeroMedia
+│   ├── Navbar.tsx              # Transparent-to-solid sticky navbar, scroll progress bar, mobile menu & ScrollToTop
+│   ├── Footer.tsx              # Brand info, quick links, Houston contact details & newsletter placeholder
+│   ├── ServiceCard.tsx         # Hover-animated service card with price/duration placeholders & direct booking link
+│   ├── TestimonialCarousel.tsx # Interactive carousel for clearly labeled sample review placeholders
+│   ├── FAQAccordion.tsx        # Animated accessible accordion for salon FAQs
+│   └── BookingForm.tsx         # Zod-validated appointment request form with time slots, WhatsApp & Call options
+├── lib/
+│   └── salon-config.ts         # Centralized editable configuration for all salon data & placeholders
+└── next.config.ts              # Next.js image remotePatterns configuration
