@@ -35,17 +35,21 @@ export default function HomePage() {
 
   return (
     <PageShell>
-      {/* Hero Section */}
-      <section className="relative min-h-[90vh] flex items-center text-surface">
+           {/* Hero Section */}
+      <section className="relative min-h-[90vh] flex items-center bg-[#211B19] text-[#FFFFFF] overflow-hidden">
         <ParallaxHeroMedia className="absolute inset-0">
           <Image
             src="https://images.unsplash.com/photo-1560066984-138dadb4c035?auto=format&fit=crop&w=1800&q=85"
             alt="Hue Salon luxury styling interior in Houston, Texas"
             fill
             priority
+            unoptimized
             className="object-cover"
           />
-          <div className="absolute inset-0 bg-gradient-to-r from-espresso/92 via-espresso/75 to-espresso/40" />
+          <div
+            aria-hidden="true"
+            className="absolute inset-0 bg-gradient-to-r from-[#211B19]/95 via-[#211B19]/80 to-[#211B19]/50"
+          />
         </ParallaxHeroMedia>
 
         <div className="relative z-10 max-w-7xl mx-auto px-5 sm:px-8 pt-24 pb-16">
@@ -53,9 +57,9 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1, ease: EDITORIAL_EASE }}
-            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-espresso/85 backdrop-blur-xs border border-gold/60 text-xs uppercase tracking-[0.22em] text-ivory mb-6"
+            className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#211B19]/90 border border-[#C5A46D]/70 text-xs uppercase tracking-[0.22em] text-[#F8F5F0] mb-6"
           >
-            <MapPin className="w-3.5 h-3.5 text-gold" />
+            <MapPin className="w-3.5 h-3.5 text-[#C5A46D]" />
             {SALON_CONFIG.brand.city}, {SALON_CONFIG.brand.region}
           </motion.div>
 
@@ -63,7 +67,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.2, ease: EDITORIAL_EASE }}
-            className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] max-w-3xl text-surface drop-shadow-xs"
+            className="font-serif text-5xl sm:text-6xl lg:text-7xl leading-[1.05] max-w-3xl text-[#FFFFFF] [text-shadow:0_2px_14px_rgba(0,0,0,0.65)]"
           >
             {SALON_CONFIG.brand.tagline}
           </motion.h1>
@@ -72,7 +76,7 @@ export default function HomePage() {
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65, delay: 0.32, ease: EDITORIAL_EASE }}
-            className="mt-6 text-base sm:text-lg text-ivory/95 max-w-xl leading-relaxed"
+            className="mt-6 text-base sm:text-lg text-[#F8F5F0] max-w-xl leading-relaxed [text-shadow:0_1px_10px_rgba(0,0,0,0.6)]"
           >
             Hue Salon brings editorial hair artistry, restorative care, and attentive
             hospitality together in Houston, Texas.
@@ -86,19 +90,20 @@ export default function HomePage() {
           >
             <Link
               href="/book"
-              className="px-7 py-3.5 bg-gold text-espresso text-xs uppercase tracking-[0.2em] font-semibold hover:bg-champagne transition-colors shadow-sm"
+              className="px-7 py-3.5 bg-[#C5A46D] text-[#211B19] text-xs uppercase tracking-[0.2em] font-semibold hover:bg-[#E8DCCB] transition-colors shadow-sm"
             >
               Book an Appointment
             </Link>
             <Link
               href="/services"
-              className="px-7 py-3.5 bg-espresso/45 backdrop-blur-xs border border-ivory/75 text-surface text-xs uppercase tracking-[0.2em] font-medium hover:bg-surface hover:text-espresso transition-colors"
+              className="px-7 py-3.5 bg-[#211B19]/85 border border-[#F8F5F0]/80 text-[#FFFFFF] text-xs uppercase tracking-[0.2em] font-medium hover:bg-[#FFFFFF] hover:text-[#211B19] transition-colors"
             >
               Explore Our Services
             </Link>
           </motion.div>
         </div>
       </section>
+
 
       {/* Welcome Section */}
       <section className="py-20 sm:py-24 max-w-7xl mx-auto px-5 sm:px-8 grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
