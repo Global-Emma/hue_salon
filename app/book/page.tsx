@@ -1,5 +1,5 @@
 // app/book/page.tsx
-import React from "react";
+import React, { Suspense } from "react";
 import type { Metadata } from "next";
 import { SALON_CONFIG } from "@/lib/salon-config";
 import { PageShell } from "@/components/MotionPrimitives";
@@ -10,13 +10,20 @@ export const metadata: Metadata = {
   description: `Request an appointment with ${SALON_CONFIG.brand.name} in Houston, Texas.`,
 };
 
-export default async function BookPage({
+async function BookingFormWithParams({
   searchParams,
 }: {
   searchParams: Promise<{ service?: string }>;
 }) {
   const resolved = await searchParams;
+  return <BookingForm defaultService={resolved.service ?? ""} />;
+}
 
+export default function BookPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ service?: string }>;
+}) {
   return (
     <PageShell className="pt-28 pb-24 max-w-4xl mx-auto px-5 sm:px-8">
       <p className="text-xs uppercase tracking-[0.22em] text-gold-ink">
@@ -30,7 +37,15 @@ export default async function BookPage({
       </p>
 
       <div className="mt-8">
-        <BookingForm defaultService={resolved.service ?? ""} />
+        <Suspense
+          fallback={
+            <div className="bg-surface border border-champagne p-6 sm:p-10 shadow-editorial text-sm text-taupe">
+              Loading booking form...
+            </div>
+          }
+        >
+          <BookingFormWithParams searchParams={searchParams} />
+        </Suspense>
       </div>
     </PageShell>
   );
