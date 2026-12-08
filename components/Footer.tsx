@@ -1,14 +1,19 @@
 // components/Footer.tsx
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Link from "next/link";
 import { MapPin, Mail, Phone, MessageCircle } from "lucide-react";
 import { SALON_CONFIG } from "@/lib/salon-config";
 
 export function Footer() {
+  const [year, setYear] = useState<number>(2026);
   const [email, setEmail] = useState("");
   const [subscribed, setSubscribed] = useState(false);
+
+  useEffect(() => {
+    setYear(new Date().getFullYear());
+  }, []);
 
   const handleNewsletter = (e: React.FormEvent) => {
     e.preventDefault();
@@ -119,7 +124,7 @@ export function Footer() {
       </div>
 
       <div className="border-t border-champagne/25 py-5 px-5 sm:px-8 max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-champagne/70">
-        <p>© {new Date().getFullYear()} {SALON_CONFIG.brand.name}. All rights reserved.</p>
+        <p>© {year} {SALON_CONFIG.brand.name}. All rights reserved.</p>
         <div className="flex items-center gap-6">
           <Link href="/contact#policies" className="hover:text-champagne">
             Privacy Policy
